@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="ynh-Mj-Xc0">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
@@ -874,10 +874,10 @@
             </objects>
             <point key="canvasLocation" x="4438" y="1149"/>
         </scene>
-        <!--View Controller-->
+        <!--Listar Buses View Controller-->
         <scene sceneID="vcz-EK-RRE">
             <objects>
-                <viewController id="ynh-Mj-Xc0" sceneMemberID="viewController">
+                <viewController id="ynh-Mj-Xc0" customClass="ListarBusesViewController" customModule="Busnary" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="YUe-yA-Ego">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -907,13 +907,16 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Agregar buses"/>
+                                <connections>
+                                    <action selector="btnAgregarBuses:" destination="ynh-Mj-Xc0" eventType="touchUpInside" id="ofb-ws-yVD"/>
+                                </connections>
                             </button>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="PTa-gZ-tBN">
                                 <rect key="frame" x="24" y="211" width="344" height="547"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="144" id="ePe-Xm-41r">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="BusCell" rowHeight="144" id="ePe-Xm-41r" customClass="CeldaBuses" customModule="Busnary" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="50" width="344" height="144"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="ePe-Xm-41r" id="0Jw-4H-4xI">
@@ -921,28 +924,28 @@
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Placa del bus:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oad-Kr-Xir">
-                                                    <rect key="frame" x="20" y="15" width="106" height="21"/>
+                                                    <rect key="frame" x="20" y="15" width="324" height="21"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Marca:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wdV-km-uQr">
-                                                    <rect key="frame" x="20" y="44" width="52" height="21"/>
+                                                    <rect key="frame" x="20" y="44" width="304" height="21"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Modelo:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="o3v-Lz-1sx">
-                                                    <rect key="frame" x="20" y="73" width="62" height="21"/>
+                                                    <rect key="frame" x="20" y="73" width="304" height="21"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Año:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kg5-iA-yHM">
-                                                    <rect key="frame" x="20" y="102" width="35" height="21"/>
+                                                    <rect key="frame" x="20" y="102" width="304" height="21"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
@@ -950,6 +953,12 @@
                                                 </label>
                                             </subviews>
                                         </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="lblAnio" destination="kg5-iA-yHM" id="Xgx-83-OUI"/>
+                                            <outlet property="lblMarca" destination="wdV-km-uQr" id="Pke-Sz-zg0"/>
+                                            <outlet property="lblModelo" destination="o3v-Lz-1sx" id="gXX-Wt-ePP"/>
+                                            <outlet property="lblPlaca" destination="oad-Kr-Xir" id="cCL-F9-U6s"/>
+                                        </connections>
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
@@ -958,20 +967,28 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Volver"/>
+                                <connections>
+                                    <action selector="btnVolver:" destination="ynh-Mj-Xc0" eventType="touchUpInside" id="gri-q7-wM1"/>
+                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vpU-Yc-zFk"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <connections>
+                        <outlet property="tvBuses" destination="PTa-gZ-tBN" id="F42-OU-5pL"/>
+                        <segue destination="rrI-zm-AOV" kind="show" identifier="goToAgregarBus" id="0ve-Z5-G7k"/>
+                        <segue destination="IeT-gT-mbZ" kind="show" identifier="goToEditarBus" id="EZp-5y-az3"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="7HP-Ib-Uq5" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="5168.7022900763359" y="1147.8873239436621"/>
+            <point key="canvasLocation" x="5956.4885496183206" y="1342.9577464788733"/>
         </scene>
-        <!--View Controller-->
+        <!--Agregar Bus View Controller-->
         <scene sceneID="XWA-ot-d0B">
             <objects>
-                <viewController id="rrI-zm-AOV" sceneMemberID="viewController">
+                <viewController modalPresentationStyle="fullScreen" id="rrI-zm-AOV" customClass="AgregarBusViewController" customModule="Busnary" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="tUX-dE-MXJ">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1027,12 +1044,18 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Agregar"/>
+                                <connections>
+                                    <action selector="btnAgregar:" destination="rrI-zm-AOV" eventType="touchUpInside" id="nEw-kj-idt"/>
+                                </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="k5O-7A-vmt">
                                 <rect key="frame" x="301" y="532" width="72" height="35"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Volver"/>
+                                <connections>
+                                    <action selector="btnVolver:" destination="rrI-zm-AOV" eventType="touchUpInside" id="AUH-TD-ovv"/>
+                                </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Modelo del bus" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9kW-LT-elu">
                                 <rect key="frame" x="16" y="341" width="117" height="21"/>
@@ -1064,15 +1087,22 @@
                         <viewLayoutGuide key="safeArea" id="7xN-jo-uJ5"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <navigationItem key="navigationItem" id="Fp4-wM-cMb"/>
+                    <connections>
+                        <outlet property="txtAnio" destination="Qwk-Se-nIH" id="qJB-TM-vMK"/>
+                        <outlet property="txtMarca" destination="WNu-aD-noH" id="hsv-CK-m2u"/>
+                        <outlet property="txtModelo" destination="1wT-II-yGd" id="agh-mm-mVM"/>
+                        <outlet property="txtPlaca" destination="jZb-EQ-PTN" id="egc-S9-hNR"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dB2-Ui-k2w" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="5888" y="1149"/>
+            <point key="canvasLocation" x="7302" y="802"/>
         </scene>
-        <!--View Controller-->
+        <!--Modificar Bus View Controller-->
         <scene sceneID="iNF-20-kuy">
             <objects>
-                <viewController id="IeT-gT-mbZ" sceneMemberID="viewController">
+                <viewController modalPresentationStyle="fullScreen" id="IeT-gT-mbZ" customClass="ModificarBusViewController" customModule="Busnary" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Nd8-y7-l77">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1154,27 +1184,43 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Actualizar"/>
+                                <connections>
+                                    <action selector="btnActualizar:" destination="IeT-gT-mbZ" eventType="touchUpInside" id="6cR-Zs-P2J"/>
+                                </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="idd-Fq-mFu">
                                 <rect key="frame" x="170" y="589" width="72" height="35"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Volver"/>
+                                <connections>
+                                    <action selector="btnVolver:" destination="IeT-gT-mbZ" eventType="touchUpInside" id="XUQ-pK-ywp"/>
+                                </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="t0Q-vI-0q7">
                                 <rect key="frame" x="294" y="513" width="84" height="35"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Eliminar"/>
+                                <connections>
+                                    <action selector="btnEliminar:" destination="IeT-gT-mbZ" eventType="touchUpInside" id="Dha-3G-Fps"/>
+                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="lEA-7z-U2l"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <navigationItem key="navigationItem" id="x34-oz-9cY"/>
+                    <connections>
+                        <outlet property="txtAnio" destination="QD7-h2-5Pr" id="FID-V6-zWG"/>
+                        <outlet property="txtMarca" destination="zPI-mx-Td3" id="ldK-z0-3nr"/>
+                        <outlet property="txtModelo" destination="DJ1-pK-snf" id="Xsw-Qj-Xbu"/>
+                        <outlet property="txtPlaca" destination="X5Z-vK-K38" id="RKl-ht-fAO"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="CNL-c8-LYT" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="6557" y="1154"/>
+            <point key="canvasLocation" x="7302" y="1473"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="0Ia-7X-0Ey">
