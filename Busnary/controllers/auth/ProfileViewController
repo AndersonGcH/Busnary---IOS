@@ -1,0 +1,81 @@
+import UIKit
+import FirebaseAuth
+import FirebaseFirestore
+import FirebaseStorage
+
+class ProfileViewController: UIViewController {
+
+    @IBOutlet weak var imgFoto: UIImageView!
+    @IBOutlet weak var lblNombre: UILabel!
+    @IBOutlet weak var lblEmail: UILabel!
+    @IBOutlet weak var btnLogout: UIButton!
+
+    let db = Firestore.firestore()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        configurarUI()
+        cargarDatosUsuario()
+    }
+
+    func configurarUI() {
+
+        imgFoto.layer.cornerRadius = imgFoto.frame.size.width / 2
+        imgFoto.clipsToBounds = true
+        imgFoto.layer.borderWidth = 2
+        imgFoto.layer.borderColor = UIColor.systemBlue.cgColor
+
+        btnLogout.layer.cornerRadius = 10
+        btnLogout.backgroundColor = .systemRed
+    }
+
+    func cargarDatosUsuario() {
+
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+
+        // 🔹 Firestore
+        db.collection("usuarios").document(uid).getDocument { snapshot, _ in
+
+            if let data = snapshot?.data() {
+                DispatchQueue.main.async {
+                    self.lblNombre.text = data["nombre"] as? String
+                    self.lblEmail.text = data["email"] as? String
+                }
+            }
+        }
+
+        // 🔹 Storage (foto)
+        let ref = Storage.storage().reference().child("fotos/\(uid).jpg")
+
+        ref.getData(maxSize: 5 * 1024 * 1024) { data, _ in
+            if let data = data {
+                DispatchQueue.main.async {
+                    self.imgFoto.image = UIImage(data: data)
+                }
+            }
+        }
+    }
+
+    // 🔴 👉 AQUÍ agregas esto
+    @IBAction func cerrarSesion(_ sender: UIButton) {
+
+        do {
+            try Auth.auth().signOut()
+
+            // Regresar al login (forma segura)
+            if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+               let window = scene.windows.first {
+
+                let storyboard = UIStoryboard(name: "Main", bundle: nil)
+                let loginVC = storyboard.instantiateViewController(withIdentifier: "LoginViewController")
+
+                window.rootViewController = loginVC
+                window.makeKeyAndVisible()
+            }
+
+        } catch {
+            print("❌ Error al cerrar sesión")
+        }
+    }
+}
